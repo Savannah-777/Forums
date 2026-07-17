@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>论坛评论区</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 800px;
+            margin: 30px auto;
+            font-size: 14px;
+        }
+
+        /* 发表评论输入区 */
+        .publish {
+            border: 1px solid #eee;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .publish div {
+            margin: 10px 0;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin-top: 6px;
+        }
+
+        textarea {
+            height: 100px;
+            resize: none;
+        }
+
+        button {
+            padding: 8px 22px;
+            background: #ff8b48;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button.del {
+            background: #9609a5;
+            padding: 4px 10px;
+            font-size: 12px;
+        }
+
+        /* 评论列表容器 */
+        .comment-box {
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+
+        /* 单条评论样式 */
+        .comment-item {
+            border: 1px solid #eee;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 12px;
+        }
+
+        .comment-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            color: #666;
+        }
+
+        .name {
+            font-weight: bold;
+            color: #222;
+        }
+
+        .comment-content {
+            line-height: 1.6;
+            color: #333;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="publish">
+        <div>
+            昵称：<input type="text" id="nickname" placeholder="请输入你的昵称">
+        </div>
+        <div>
+            评论内容：
+            <textarea id="commentText" placeholder="请小宝写下你的评论哦"></textarea>
+        </div>
+        <button id="sendBtn">发表评论</button>
+    </div>
+
+    <!-- 评论展示容器 -->
+    <div class="comment-box" id="commentList"></div>
+    <script>
+        let nickname = document.querySelector('#nickname')
+        let commentText = document.querySelector('#commentText')
+        let sendBtn = document.querySelector('#sendBtn')
+        let commentList = document.querySelector('#commentList')
+
+        sendBtn.addEventListener('click', function () {
+            if (!nickname.value.trim() || !commentText.value.trim()) {
+                alert('昵称和评论内容不能为空！')
+                return
+            }
+
+            let now = new Date()
+            let time = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}
+            ${now.getHours()}:${now.getMinutes()}`
+
+            let commentItem = document.createElement('div')
+            commentItem.className = 'comment-item'
+
+            commentItem.innerHTML = `
+                <div class="comment-top">
+                    <span class="name">${nickname.value}</span>
+                    <span>${time}</span>
+                    <button class="del">删除</button>
+                </div>
+                <div class="comment-content">${commentText.value}</div>
+            `
+
+            let delBtn = commentItem.querySelector('.del')
+            delBtn.addEventListener('click', () => {
+                commentItem.remove()
+            })
+
+            commentList.prepend(commentItem)
+
+            nickname.value = ''
+            commentText.value = ''
+        })
+    </script>
+</body>
+
+</html>
